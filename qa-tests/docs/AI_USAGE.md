@@ -1,6 +1,6 @@
 ## Summary
 
-Added a Playwright based QA test suite for the Mock To-Do List application.
+Added a Playwright based QA test suite for the Mock To-Do List application after reviewing the available UI flows and backend APIs.
 
 My focus was to cover the critical user workflows and API behavior with a maintainable structure rather than adding a large number of repetitive tests.
 
@@ -20,7 +20,7 @@ Added end-to-end tests for the main user journeys:
 
 The UI layer follows a Page Object approach to keep selectors and page actions separate from test scenarios.
 
-I used the provided data-test attributes wherever available to make the tests less dependent on UI structure changes.
+I avoided fixed waits and relied on Playwright auto-waiting/assertions wherever available to make the tests less dependent on UI structure changes.
 
 ---
 
@@ -36,7 +36,7 @@ Covered the complete todo lifecycle:
 - Mark todo complete
 - Delete todo
 
-The API tests validate response codes and response data.
+The API tests validate response codes and key response fields to confirm the backend state changes are happening as expected.
 
 ---
 
@@ -48,7 +48,7 @@ The seed setup:
 
 - Resets backend/todos.json before execution
 - Provides a predictable starting state
-- Helps keep test runs repeatable
+- Avoids failures caused by leftover data from previous test runs
 
 Dynamic test data is also generated during execution to avoid conflicts between runs.
 
