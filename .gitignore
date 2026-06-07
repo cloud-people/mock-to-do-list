@@ -60,3 +60,8 @@ Desktop.ini
 
 # Local-only artifacts from this repo
 screenshot.png
+
+# Playwright artifacts
+qa-tests/playwright-report/
+qa-tests/test-results/
+
